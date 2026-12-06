@@ -1,0 +1,68 @@
+{
+  "datasets": [
+    {
+      "id": "ea",
+      "name": "Ethnographic Atlas (via D-PLACE)",
+      "version": "v3.2.1",
+      "doi": "10.5281/zenodo.17602181",
+      "url": "https://doi.org/10.5281/zenodo.17602181",
+      "aggregate_url": "https://doi.org/10.5281/zenodo.3935419",
+      "licence": "CC BY-NC 4.0",
+      "non_commercial": true,
+      "terms_note": "Non-commercial use only; attribute original authors (Murdock et al. 1962-1971, revised by Gray 1999; Kirby et al. 2016) and dataset DOI, and keep this notice."
+    },
+    {
+      "id": "sccs",
+      "name": "Standard Cross-Cultural Sample (via D-PLACE)",
+      "version": "v3.3",
+      "doi": "10.5281/zenodo.18223072",
+      "url": "https://doi.org/10.5281/zenodo.18223072",
+      "aggregate_url": "https://doi.org/10.5281/zenodo.3935419",
+      "licence": "CC BY-NC 4.0",
+      "non_commercial": true,
+      "terms_note": "Non-commercial use only; attribute Murdock & White (1969), Kirby et al. (2016), and dataset DOI, and keep this notice."
+    },
+    {
+      "id": "pulotu",
+      "name": "Pulotu: Database of Austronesian Religions",
+      "version": "v1.3.1",
+      "doi": "10.5281/zenodo.19127704",
+      "url": "https://doi.org/10.5281/zenodo.19127704",
+      "licence": "CC BY 4.0",
+      "non_commercial": false,
+      "terms_note": "Attribute Watts et al. (2015), PLoS ONE 10(9): e0136783, and dataset DOI."
+    },
+    {
+      "id": "glottolog",
+      "name": "Glottolog 5.2 (CLDF)",
+      "version": "v5.2",
+      "doi": "10.5281/zenodo.15525250",
+      "url": "https://doi.org/10.5281/zenodo.15525250",
+      "homepage_url": "https://glottolog.org",
+      "licence": "CC BY 4.0",
+      "non_commercial": false,
+      "terms_note": "Attribute Hammarstrom, Forkel, Haspelmath & Bank (2025) and dataset DOI."
+    },
+    {
+      "id": "drh",
+      "name": "Database of Religious History: Standard Cross-Cultural Sample of Religion (SCCSR)",
+      "version": "v3.0.0",
+      "doi": "10.5281/zenodo.18394095",
+      "url": "https://doi.org/10.5281/zenodo.18394095",
+      "licence": "CC BY 4.0 (plus DRH site terms: no scraping, no commercial use without permission)",
+      "non_commercial": true,
+      "terms_note": "Non-commercial use only without permission (DRH site terms); attribute Poulsen, Spicer, Slingerland, Muthukrishna & Monroe (2026) and Zenodo DOI."
+    },
+    {
+      "id": "natural_earth",
+      "name": "Natural Earth 1:50m Admin-0 Map Units",
+      "version": "v5.1.2",
+      "doi": null,
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson",
+      "homepage_url": "https://www.naturalearthdata.com/",
+      "licence": "Public domain",
+      "non_commercial": false,
+      "terms_note": "Public domain; pinned GeoJSON SHA-256 b8d421aca6e9e08e8cdf09cc26af111cc3e0deba4fe915611d58ade71e8a4db0."
+    }
+  ]
+}

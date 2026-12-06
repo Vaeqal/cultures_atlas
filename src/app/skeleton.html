@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Culture Atlas</title>
+<script>
+
+window.__ERR=[];addEventListener("error",function(e){__ERR.push(String(e.message||e.type))});
+addEventListener("unhandledrejection",function(e){__ERR.push("unhandled rejection: "+String(e.reason&&e.reason.message||e.reason))});
+(function(){var ce=console.error;console.error=function(){__ERR.push([].map.call(arguments,String).join(" "));return ce.apply(console,arguments)}})();
+</script>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Globe">
+    <header id="brand" data-role="result"><span class="wm">Culture Atlas</span></header>
+    <canvas id="globe"></canvas>
+    <canvas id="globeOverlay" aria-label="Interactive globe: drag to turn, pinch or scroll to zoom, tap a point to open its card"></canvas>
+    <div id="hoverChip" data-role="result" hidden></div>
+    <div id="zoomCtl" data-role="result"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button></div>
+    
+    <div id="stageFoot">
+      <div id="stepName" role="status" aria-live="polite" data-role="result"></div>
+      <div id="legend" data-role="result"></div>
+      <p id="legendNote" data-role="meta" role="button" tabindex="0" aria-expanded="false"></p>
+      <div id="noteFull" data-role="meta" role="note" hidden></div>
+      <nav id="metrics" data-role="result" aria-label="Layer on the globe"></nav>
+    </div>
+  </section>
+  <aside id="column" aria-live="polite">
+    <div id="colMain"><div id="colBody"></div></div>
+    <footer id="colFoot"></footer>
+  </aside>
+  <div id="layersPanel" role="dialog" aria-label="All layers" data-role="result" hidden>
+    <div class="lp-box">
+      <div class="lp-head"><h3>Layers</h3><span id="lpCount"></span><button type="button" id="lpClose" aria-label="Close the layer list">×</button></div>
+      <div id="lpGrid"></div>
+    </div>
+  </div>
+  <div id="about" role="dialog" aria-label="About and licence" hidden>
+    <div class="sg-head" data-role="meta"><h3>About &amp; licence</h3><button id="aboutClose" type="button" aria-label="Close about and licence">×</button></div>
+    <div id="aboutBody" data-role="meta">
+      <p class="lede">An atlas of supernatural belief across documented societies. Each point is a
+        society (Ethnographic Atlas, 1,291) or an Austronesian culture (Pulotu, 137) at its recorded coordinates. The
+        atlas describes coded data, its sources and its gaps; it does not rank religions or judge any belief.</p>
+
+      <h4>Data and licences</h4>
+      <ul>
+        <li><b>Ethnographic Atlas</b> (Murdock et al. 1962–1971, revised by Gray 1999), D-PLACE release v3.2.1,
+          doi:<a href="https://doi.org/10.5281/zenodo.17602181" target="_blank" rel="noopener">10.5281/zenodo.17602181</a>. Licence <b>CC BY-NC 4.0</b>.</li>
+        <li><b>Standard Cross-Cultural Sample</b> (Murdock &amp; White 1969), D-PLACE release v3.3,
+          doi:<a href="https://doi.org/10.5281/zenodo.18223072" target="_blank" rel="noopener">10.5281/zenodo.18223072</a>. Licence <b>CC BY-NC 4.0</b>.
+          Its high-gods variable (SCCS238) repeats the Atlas code for the 168 societies the two share.</li>
+        <li><b>D-PLACE</b> (Kirby et al. 2016, PLoS ONE 11(7): e0158391; aggregate doi:<a href="https://doi.org/10.5281/zenodo.3935419" target="_blank" rel="noopener">10.5281/zenodo.3935419</a>),
+          which publishes both datasets above: <b>CC BY-NC 4.0</b>.</li>
+        <li><b>Pulotu: Database of Austronesian Religions</b> (Watts et al. 2015, PLoS ONE 10(9): e0136783), release v1.3.1,
+          doi:<a href="https://doi.org/10.5281/zenodo.19127704" target="_blank" rel="noopener">10.5281/zenodo.19127704</a>. Licence <b>CC BY 4.0</b>.</li>
+        <li><b>Glottolog 5.2</b> (Hammarström, Forkel, Haspelmath &amp; Bank 2025; <a href="https://glottolog.org" target="_blank" rel="noopener">glottolog.org</a>), language families,
+          doi:<a href="https://doi.org/10.5281/zenodo.15525250" target="_blank" rel="noopener">10.5281/zenodo.15525250</a>. Licence <b>CC BY 4.0</b>.</li>
+        <li><b>Database of Religious History (DRH)</b>: Standard Cross-Cultural Sample of Religion (SCCSR; Poulsen et al. 2026),
+          Zenodo release v3.0.0, doi:<a href="https://doi.org/10.5281/zenodo.18394095" target="_blank" rel="noopener">10.5281/zenodo.18394095</a>.
+          Licence <b>CC BY 4.0</b> with DRH site terms (<b>non-commercial use only without permission</b>; no scraping).
+          Used for card-level cross-checks and speculative hints only.</li>
+        <li class="nc"><b>Non-commercial notice.</b> The Ethnographic Atlas, SCCS and D-PLACE material on this page is
+          licensed <b>CC BY-NC 4.0</b>, and the Database of Religious History (DRH) dump carries non-commercial terms
+          without permission: this atlas may be shared and adapted for non-commercial purposes only, with attribution to
+          the original sources and dataset DOIs, and this notice must stay with it.</li>
+        <li><b>Language trees for the guesses</b>: Glottolog 5.2 classification and eleven dated
+          <a href="https://github.com/phlorest" target="_blank" rel="noopener">Phlorest</a> trees (CC BY 4.0;
+          one, <i>greenhill_et_al2023</i>, is CC0 1.0 on Zenodo / CC BY 2.0 in CLDF metadata, attribution kept).</li>
+        <li><b>Land shapes</b>: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+          1:50m Admin-0 map units v5.1.2 (<a href="https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson" target="_blank" rel="noopener">source GeoJSON</a>),
+          <b>Public domain</b>.</li>
+      </ul>
+
+      <h4>Tools credited</h4>
+      <ul>
+        <li><b>PastML</b> 1.9.51 (Ishikawa et al. 2019, Molecular Biology and Evolution; GPL-3.0) reconstructed the
+          ancestral states and the speculative guesses. It was run as a separate tool; nothing on this page imports it.</li>
+        <li><b>TreeTime</b> 0.12.1 (Sagulenko, Puller &amp; Neher 2018, Virus Evolution; MIT) cross-checked the counts,
+          also as a separate tool.</li>
+      </ul>
+
+      <h4>When these beliefs were recorded</h4>
+      <p>The Ethnographic Atlas was coded in 1962–1971 (revised 1999) from ethnographies whose median focal year is 1920;
+        95% of the societies with a year are described from 1850 on. Pulotu records each culture's traditional state: by
+        Pulotu's own definition, the earliest period whose sources allow a detailed reconstruction of the indigenous
+        religion (median year 1895). These are belief systems as outsiders recorded them, mostly in the colonial
+        period: missionary and colonial-era writing shaped many codes, and the deep past is not on this map.</p>
+
+      <h4>Where the points are drawn</h4>
+      <p>Each point sits at its society's recorded coordinates. 269 Atlas societies share exactly the same recorded
+        position with at least one other (115 spots); there the globe draws them a few pixels apart on a small circle
+        around the spot, joined to it by faint spokes, so that every point can be seen and tapped. This offset is display
+        only: the cards and the data keep the recorded coordinates, and a card lists the other societies at the same spot.</p>
+
+      <h4>Notes on the society cards</h4>
+      <p>Some Atlas cards carry notes from a cross-check against other datasets; no layer shows them.
+        <b>All sources before 1950</b>: every ethnographic source behind the code is dated before 1950 (238 of the 775
+        codes; the card names the newest year). <b>Another dataset disagrees</b>: the Database of Religious History, matched
+        by name, place and date, answers differently (17 codes); the Atlas code is kept as coded. <b>From another dataset
+        (speculative)</b>: for 19 societies the Atlas leaves blank, Pulotu or the Database of Religious History gives an
+        answer, crosswalked to the Atlas question. It is shown as a hint, never as an Atlas code, and the globe does not
+        draw it.</p>
+
+      <h4>What these points can tell you</h4>
+      <ul>
+        <li>Where a source codes a belief, and what it codes: high gods in 498 of 775 coded Atlas societies (64%), a
+          moralizing high god in 198 (26%); gods in 108 of 131 coded Pulotu cultures.</li>
+        <li>How uneven the pattern is by place and language family (Northern Africa 26 of 27 coded societies moralizing,
+          Papuasia 0 of 34), and which societies have no code at all.</li>
+        <li>Where the record comes from: the coding era, the language family, the ethnographic sources behind each code.</li>
+      </ul>
+      <h4>What they cannot tell you</h4>
+      <ul>
+        <li><b>How many times a belief arose.</b> Related societies share ancestors and neighbours borrow; one ancient gain
+          can look like a hundred societies. Counting gains needs language trees: high gods were gained separately about 37 to
+          46 times inside 29 families (46 with every code, 37 without the codes whose sources all predate 1950); moralizing
+          gods somewhere between about 6 and 34, or 3 and 30 without those codes, depending mostly on how much of the code
+          is adopted Islam or Christianity.</li>
+        <li><b>That "not coded" means "absent".</b> 516 of 1,291 Atlas societies have no high-god code, and the Atlas's own
+          "absent" means "absent or not reported".</li>
+        <li><b>Whether a belief grew locally or arrived with a world religion</b>, or anything about societies before the
+          colonial-era record.</li>
+        <li><b>Anything certain about the speculative points.</b> A hollow point is a guess inferred from related
+          societies on a language tree (speculative). <span data-fill="guess-test">Tested on the same coded societies, each hidden in turn and
+          guessed back, by both kinds of language tree.</span> In an earlier, smaller held-out test, moralizing guesses were right 93% and 97% of the time, against
+          81% and 79% for always guessing "absent". Pulotu's guesses are no better than always guessing "present": gods
+          83% against 94% on Glottolog trees and 92% against 92% on dated trees; supernatural punishment 100% against
+          100%. No guess is shown as certain: a probability that would round to 1.00 reads "above 0.99".</li>
+        <li>Pulotu covers Austronesia only; its percentages cannot be set beside the world samples.</li>
+      </ul>
+      <p class="small">Non-commercial release: any redistribution or hosting must remain non-commercial and keep the
+        attribution and licence notices above (full licence table in <a href="DATA_LICENSES.md" target="_blank" rel="noopener">DATA_LICENSES.md</a>).</p>
+    </div>
+  </div>
+</main>
+@@PAYLOADS@@
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "deep-plum",
+  "css": {
+    "bg": "#150c17",
+    "stage-glow": "#26162b",
+    "panel": "#1b111e",
+    "drawer": "#1d1221",
+    "card": "#180f1b",
+    "hover": "#2a1b2f",
+    "current": "#241729",
+    "rule": "#2f2034",
+    "rule2": "#3f2b45",
+    "rule3": "#6b4d70",
+    "ink": "#f7eef1",
+    "ink2": "#dcc9d2",
+    "ink3": "#a8929f",
+    "quiet": "#927b89",
+    "accent": "#f4b860",
+    "rose": "#e7a99b",
+    "link": "#f0b8a8",
+    "nc": "#5a5868",
+    "notice-line": "#6e4b2c",
+    "notice-bg": "#1f1310",
+    "spec-line": "#6a5470",
+    "spec-tag": "#c9b0bf"
+  },
+  "globe": {
+    "oceanA": "#25122c",
+    "oceanB": "#0e0611",
+    "noLayer": "#2f3541",
+    "sheenCol": "#f3b6a2",
+    "sheenPow": 3.2,
+    "sheenGain": 0.42,
+    "haloGain": 0.16,
+    "haloPx": 3,
+    "border": 0.52
+  },
+  "marks": {
+    "shade": "#0c060e",
+    "halo": "rgba(12,6,14,.55)",
+    "hover": "#fbeee6",
+    "labelBg": "rgba(21,12,23,.85)",
+    "spoke": "rgba(247,238,241,.30)"
+  }
+}

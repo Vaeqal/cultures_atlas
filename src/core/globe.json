@@ -1,0 +1,98 @@
+{
+  "ramps": {
+    "seq": [
+      "#4f86a0",
+      "#8fa38f",
+      "#d9b85a",
+      "#f2873a",
+      "#ff5a4f"
+    ],
+    "alt": [
+      "#5a7596",
+      "#3f9a96",
+      "#5fbf7a",
+      "#b3dc6a",
+      "#effca8"
+    ],
+    "year": [
+      "#63c7b2",
+      "#6ea8e0",
+      "#9d8ee6",
+      "#d48bd0"
+    ],
+    "div": {
+      "low": [
+        "#3f8fd6",
+        "#a3cdea"
+      ],
+      "high": [
+        "#f0d58c",
+        "#ff5a4f"
+      ]
+    },
+    "cat": {
+      "1": [
+        "#6fb4ee"
+      ],
+      "2": [
+        "#79e0b0",
+        "#d9bcff"
+      ],
+      "3": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff"
+      ],
+      "4": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879"
+      ],
+      "5": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a"
+      ],
+      "6": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a",
+        "#b8e07a"
+      ],
+      "7": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a",
+        "#b8e07a",
+        "#c8ccd4"
+      ],
+      "8": [
+        "#79e0b0",
+        "#6fb4ee",
+        "#d9bcff",
+        "#f2c879",
+        "#f29a9a",
+        "#b8e07a",
+        "#c8ccd4",
+        "#8fe3ee"
+      ]
+    }
+  },
+  "view": {
+    "lon0": -20,
+    "lat0": 12,
+    "spin": true,
+    "holdOnHover": true,
+    "zoomRate": 0.0022,
+    "zoomToCursor": true,
+    "sheen": true,
+    "dim": 0
+  }
+}
