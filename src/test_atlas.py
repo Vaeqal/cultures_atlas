@@ -67,7 +67,7 @@ class TestCultureAtlas(unittest.TestCase):
             ("private_repo", re.compile(r"\b(?:climate_" + r"reader|dai-" + r"meta|magi-" + r"vociferi)\b", re.I)),
             ("ruling", re.compile(r"\b(?:owner|user|charter)\s+ruling\b", re.I)),
             ("workspace_path", re.compile(r"(?:[A-Za-z]:[/\\](?:AI|Users)|atlas_" + r"src/)", re.I)),
-            ("restricted_ehraf", re.compile(r"\behraf\b", re.I)),
+            ("restricted_ehraf_body", re.compile(r"(?:ehrafworldcultures\.yale\.edu|hraf\.yale\.edu|\bOCM\s*\d{3}\b)", re.I)),
             ("dead_doi", re.compile(r"10\.32795/ds\.v24i1\.5922")),
         )
         hits = []

@@ -100,12 +100,16 @@ addEventListener("unhandledrejection",function(e){__ERR.push("unhandled rejectio
 
       <h4>Notes on the society cards</h4>
       <p>Some Atlas cards carry notes from a cross-check against other datasets; no layer shows them.
-        <b>All sources before 1950</b>: every ethnographic source behind the code is dated before 1950 (238 of the 775
-        codes; the card names the newest year). <b>Another dataset disagrees</b>: the Database of Religious History, matched
-        by name, place and date, answers differently (17 codes); the Atlas code is kept as coded. <b>From another dataset
-        (speculative)</b>: for 19 societies the Atlas leaves blank, Pulotu or the Database of Religious History gives an
-        answer, crosswalked to the Atlas question. It is shown as a hint, never as an Atlas code, and the globe does not
-        draw it.</p>
+        <b>All sources before 1950</b>: every ethnographic source in the code's bibliography has a publication date
+        before 1950 (238 of the 775 codes; the card names the newest year). This flag checks bibliography publication
+        dates only: 405 additional coded societies have pre-1950 focal years with at least one post-1950 citation and
+        are not flagged. <b>Another dataset disagrees</b>: the Database of Religious History, matched by name, place and
+        date, answers differently (17 codes); the Atlas code is kept as coded. Across 144 coded societies matched to
+        DRH, overall agreement is 86% (124/144), driven by eHRAF-derived DRH entries (91.7%, 111/121) rather than
+        native DRH entries (47.4%, 9/19). <b>From another dataset (speculative)</b>: for 19 societies the Atlas leaves
+        blank, Pulotu or the Database of Religious History gives an answer, crosswalked to the Atlas question (8 of the
+        12 DRH hints come via eHRAF and 2 via Pulotu, disclosed on each card; no eHRAF text bodies are included). It is
+        shown as a hint, never as an Atlas code, and the globe does not draw it.</p>
 
       <h4>What these points can tell you</h4>
       <ul>
@@ -118,20 +122,24 @@ addEventListener("unhandledrejection",function(e){__ERR.push("unhandled rejectio
       <h4>What they cannot tell you</h4>
       <ul>
         <li><b>How many times a belief arose.</b> Related societies share ancestors and neighbours borrow; one ancient gain
-          can look like a hundred societies. Counting gains needs language trees: high gods were gained separately about 37 to
-          46 times inside 29 families (46 with every code, 37 without the codes whose sources all predate 1950); moralizing
-          gods somewhere between about 6 and 34, or 3 and 30 without those codes, depending mostly on how much of the code
-          is adopted Islam or Christianity.</li>
+          can look like a hundred societies. Counting gains needs language trees: inside 29 families, high gods show
+          about 46 gains (parsimony range 30–59) with all codes, or 37 (27–43) without the 238 pre-1950-only codes;
+          moralizing gods show somewhere between about 6 and 34, or 3 and 30 without those codes, depending mostly on
+          how much of the code is adopted Islam or Christianity. Language-tree parsimony counts cannot separate
+          independent invention from within-family horizontal borrowing or unresolved Glottolog polytomies.</li>
         <li><b>That "not coded" means "absent".</b> 516 of 1,291 Atlas societies have no high-god code, and the Atlas's own
           "absent" means "absent or not reported".</li>
         <li><b>Whether a belief grew locally or arrived with a world religion</b>, or anything about societies before the
           colonial-era record.</li>
         <li><b>Anything certain about the speculative points.</b> A hollow point is a guess inferred from related
           societies on a language tree (speculative). <span data-fill="guess-test">Tested on the same coded societies, each hidden in turn and
-          guessed back, by both kinds of language tree.</span> In an earlier, smaller held-out test, moralizing guesses were right 93% and 97% of the time, against
-          81% and 79% for always guessing "absent". Pulotu's guesses are no better than always guessing "present": gods
-          83% against 94% on Glottolog trees and 92% against 92% on dated trees; supernatural punishment 100% against
-          100%. No guess is shown as certain: a probability that would round to 1.00 reads "above 0.99".</li>
+          guessed back, by both kinds of language tree.</span> On the same 246 societies, moralizing guesses were right
+          90% of the time on dated trees and 89% on Glottolog trees, against 91% for family majority and 71% for always
+          guessing "absent" (across all 29 Glottolog families, n 631: 91% vs 89% family majority and 74% always
+          "absent"). Pulotu's guesses are no better than always guessing "present": gods 83% (15/18) against 94%
+          (17/18) on Glottolog trees and 92% (11/12) against 92% (11/12) on dated trees; supernatural punishment 100%
+          (18/18) on Glottolog trees and 100% (16/16) on dated trees. No guess is shown as certain: a probability that
+          would round to 1.00 reads "above 0.99".</li>
         <li>Pulotu covers Austronesia only; its percentages cannot be set beside the world samples.</li>
       </ul>
       <p class="small">Non-commercial release: any redistribution or hosting must remain non-commercial and keep the

@@ -120,7 +120,7 @@ $("#legend").onwheel = e => { const Lg = e.currentTarget; if (Lg.scrollWidth > L
 /* ------------------------------------------------------------ the layer overview (column) */
 const CAVEATS = {
   high_gods: ["“Not coded” is not “absent”: 516 of 1,291 societies have no code, and the Atlas's own “absent” means absent or not reported in substantial descriptions.",
-    "Related societies share ancestors and neighbours borrow, so these are not independent cases. On language trees high gods were gained separately about 37 to 46 times inside 29 families (46 with every code; 37 without the 238 codes whose sources all predate 1950), and lost often.",
+    "Related societies share ancestors and neighbours borrow, so these are not independent cases. On language trees across 29 families, high gods show about 46 gains (parsimony range 30–59) with all codes, or 37 (27–43) without the 238 pre-1950-only codes, and many losses. Language-tree parsimony cannot separate independent invention from within-family horizontal borrowing or unresolved Glottolog polytomies.",
     "Coded 1962–71 from ethnographies with a median focal year of 1920: beliefs as outsiders recorded them."],
   moralizing: ["Many moralizing codes reflect adopted Islam or Christianity: the sources tie 35 of 198 to them; a rough region-and-era rule (a heuristic that over-flags) would flag 188.",
     "So the number of moralizing high gods that arose inside these language families is somewhere between about 6 and 34, or 3 and 30 without the codes whose sources all predate 1950; the width comes from the question of world-religion borrowing.",
@@ -173,9 +173,11 @@ const overconfident = b => b && b.mean_probability !== undefined && b.mean_proba
 function familyRuleText(T, withMoralizing = true) {
   const F = T.family_majority;
   if (!F) return "";
-  const share = (F.any_high_god - T.baseline) / (((T.dated + T.glottolog) / 2) - T.baseline);
+  const avg = (T.dated + T.glottolog) / 2;
+  const edgePp = Math.round((avg - F.any_high_god) * 100);
+  const share = (F.any_high_god - T.baseline) / (avg - T.baseline);
   let t = `A simpler rule, the most common answer among the other coded societies of the same language family, scores ${pct(F.any_high_god)} for high gods, ` +
-    `so ${share >= 0.5 ? "most" : "part"} of the trees' edge over ${pct(T.baseline)} comes from knowing the family.`;
+    `so ${share >= 0.85 ? `almost all of the trees' edge (+${edgePp} pp over family majority)` : share >= 0.5 ? "most of the trees' edge" : "part of the trees' edge"} over ${pct(T.baseline)} comes from knowing the family.`;
   if (withMoralizing && F.moralizing !== undefined && T.moralizing) {
     const best = Math.max(T.moralizing.dated, T.moralizing.glottolog);
     t += ` For moralizing gods that rule scores ${pct(F.moralizing)}, ${F.moralizing > best ? "slightly above" : F.moralizing < Math.min(T.moralizing.dated, T.moralizing.glottolog) ? "below" : "level with"} the trees (${pct(T.moralizing.dated)} dated, ${pct(T.moralizing.glottolog)} Glottolog).`;
@@ -184,10 +186,23 @@ function familyRuleText(T, withMoralizing = true) {
 }
 /* the reader's sentence on the like-for-like test, shared by the column and the About panel */
 function guessTestText(T) {
-  const kinds = [["dated", "dated trees"], ["glottolog", "Glottolog trees"]].filter(([k]) => overconfident(T.confident[k])).map(([, lab]) => lab);
+  const g29 = T.glottolog_29fam && T.glottolog_29fam.any_high_god;
+  const gBand = g29 ? g29.band_0_9_to_1 : T.confident.glottolog;
+  const g18Band = g29 && g29.non_dated_18 ? g29.non_dated_18.band_0_9_to_1 : null;
+  const datedOver = overconfident(T.confident.dated);
+  const glotOver = overconfident(gBand) || overconfident(g18Band);
+  let conf = ` Guesses given 90% or more were right ${pct(T.confident.dated.accuracy)} of the time (mean ${pct(T.confident.dated.mean_probability)}) on dated trees`;
+  if (g29 && g18Band) {
+    conf += ` and ${pct(gBand.accuracy)} (mean ${pct(gBand.mean_probability)}) across all 29 Glottolog families (n ${g29.n}; ${pct(g18Band.accuracy)} at ${pct(g18Band.mean_probability)} mean on the 18 families without dated trees)`;
+  } else {
+    conf += ` and ${pct(gBand.accuracy)} on Glottolog trees`;
+  }
+  const kinds = [];
+  if (datedOver) kinds.push("dated trees");
+  if (glotOver) kinds.push(g18Band && !overconfident(gBand) ? "non-dated Glottolog families" : "Glottolog trees");
+  conf += kinds.length ? `, so confident guesses from ${kinds.join(" and ")} are somewhat overconfident.` : ".";
   return `On the same ${T.n} societies, each hidden in turn and guessed back, high-god guesses from either kind of language tree (Glottolog or dated) were right about ${pct((T.dated + T.glottolog) / 2)} of the time; always guessing “${T.baseline_state}” scores ${pct(T.baseline)}. ` +
-    familyRuleText(T) + ` Guesses given 90% or more were right ${pct(T.confident.dated.accuracy)} of the time on dated trees and ${pct(T.confident.glottolog.accuracy)} on Glottolog trees` +
-    (kinds.length ? `, so the confident guesses from ${kinds.join(" and ")} are somewhat overconfident.` : ".");
+    familyRuleText(T) + conf;
 }
 function calibrationHTML() {
   const T = DATA.meta.guess_test;
@@ -245,15 +260,40 @@ const TRAIT_TEST = { any_high_god: "High-god guesses (Ethnographic Atlas)", mora
 function accuracyLine(trait, g) {
   const C = DATA.meta.calibration, pc = pct, T = DATA.meta.guess_test;
   const from = ` This guess comes from ${g.kind === "phlorest_dated" ? "a dated tree" : "the Glottolog tree"}.`;
-  if (trait === "any_high_god" && T)
+  if (trait === "any_high_god" && T) {
+    let calNote = "";
+    if (g.kind === "phlorest_dated") {
+      if (overconfident(T.confident.dated)) calNote = "Confident guesses from dated trees are somewhat overconfident.";
+    } else {
+      const g29 = T.glottolog_29fam && T.glottolog_29fam.any_high_god;
+      if (g29) {
+        const b90 = g29.band_0_9_to_1, b18 = g29.non_dated_18 && g29.non_dated_18.band_0_9_to_1;
+        const warn = overconfident(b90) || overconfident(b18);
+        calNote = `Across all 29 Glottolog families (n ${g29.n}: ${pc(g29.accuracy)} right vs ${pc(g29.family_majority)} family majority), ` +
+          `confident guesses (≥90%) were right ${pc(b90.accuracy)} of the time (mean ${pc(b90.mean_probability)}` +
+          (b18 ? `; ${pc(b18.accuracy)} at ${pc(b18.mean_probability)} mean on the 18 families without dated trees` : "") +
+          (warn ? ", somewhat overconfident)." : ").");
+      } else if (overconfident(T.confident.glottolog)) {
+        calNote = "Confident guesses from Glottolog trees are somewhat overconfident.";
+      }
+    }
     return `Tested on the same ${T.n} societies: high-god guesses from either kind of tree were right about ${pc((T.dated + T.glottolog) / 2)} of the time ` +
       `(dated trees ${(T.dated * 100).toFixed(1)}%, Glottolog trees ${(T.glottolog * 100).toFixed(1)}%), against ${pc(T.baseline)} for always guessing “${T.baseline_state}”. ` +
-      (T.family_majority ? familyRuleText(T, false) + " " : "") +
-      (overconfident(T.confident[g.kind === "phlorest_dated" ? "dated" : "glottolog"]) ? "Confident guesses from dated trees are somewhat overconfident." : "") + from;
+      (T.family_majority ? familyRuleText(T, false) + " " : "") + calNote + from;
+  }
+  if (trait === "moralizing" && T && T.moralizing) {
+    const M = T.moralizing, fm = T.family_majority && T.family_majority.moralizing;
+    const g29 = T.glottolog_29fam && T.glottolog_29fam.moralizing;
+    return `Tested on the same ${M.n} societies: moralizing guesses were right ${pc(M.dated)} of the time on dated trees and ${pc(M.glottolog)} on Glottolog trees, ` +
+      `against ${fm ? pc(fm) + " for family majority and " : ""}${pc(M.baseline)} for always guessing “${M.baseline_state || "absent"}”. ` +
+      (g29 ? `Across all 29 Glottolog families (n ${g29.n}): ${pc(g29.accuracy)} vs ${pc(g29.family_majority)} family majority and ${pc(g29.baseline)} always “absent”. ` : "") +
+      `High mostly because the trait is rare and clustered.` + from;
+  }
   const rows = [["glottolog_topology", "Glottolog trees"], ["phlorest_dated", "dated trees"]].map(([k, lab]) => [C[trait + " / " + k], lab]).filter(r => r[0]);
   if (!rows.length) return "No held-out test is available for this trait.";
   const st = rows[0][0].baseline_state || "present";
-  const parts = rows.map(([c, lab], j) => `${pc(c.accuracy)} of the time on ${lab} (n ${c.n}), against ${pc(c.baseline)}${j ? "" : ` for always guessing “${st}”`}`);
+  const frac = (x, n) => `${pc(x)} (${Math.round(x * n)}/${n})`;
+  const parts = rows.map(([c, lab], j) => `${frac(c.accuracy, c.n)} on ${lab}, against ${frac(c.baseline, c.n)}${j ? "" : ` for always guessing “${st}”`}`);
   let t = `Held-out test: ${TRAIT_TEST[trait] || trait} were right ${parts.join("; ")}.`;
   if (rows.every(([c]) => c.accuracy <= c.baseline)) t += ` No better than always guessing “${st}”.`;
   else if (trait === "moralizing") t += " High mostly because the trait is rare and clustered.";
@@ -269,7 +309,7 @@ function guessRow(trait, g) {
 
 function codeNotesHTML(r) {
   const n = r.notes || {}, lines = [];
-  if (n.pre1950) lines.push(`<div class="vm" data-note="pre1950"><b>All sources before 1950:</b> every ethnographic source behind this code is dated before 1950; the newest is from ${esc(n.pre1950.newest)}${n.pre1950.n_sources > 1 ? ` (${n.pre1950.n_sources} sources)` : " (1 source)"}. Later accounts may describe it differently.</div>`);
+  if (n.pre1950) lines.push(`<div class="vm" data-note="pre1950"><b>All sources before 1950:</b> every ethnographic source in this code's bibliography is dated before 1950; the newest is from ${esc(n.pre1950.newest)}${n.pre1950.n_sources > 1 ? ` (${n.pre1950.n_sources} sources)` : " (1 source)"}. Later accounts may describe it differently.</div>`);
   if (n.disagree && n.disagree.length) {
     const by = {}; for (const d of n.disagree) (by[d.dataset_text + "|" + d.says] = by[d.dataset_text + "|" + d.says] || []).push(d.entry);
     const parts = Object.entries(by).map(([k, es]) => { const [ds, says] = k.split("|"); return { ds, says, es }; });
@@ -283,7 +323,7 @@ function fillsHTML(r) {
   if (!fs.length) return "";
   return `<h2>Other datasets<small>speculative · not a code</small></h2>` + fs.map(f => `<div class="val fill" data-note="fill"><div class="vk">Another dataset <span class="tag">speculative</span> <span class="vid">not an EA code</span></div>` +
     `<div class="vv">From another dataset (speculative): ${esc(f.dataset_text)} says ${esc(f.value)}, matched by ${esc(f.basis)}</div>` +
-    `<div class="vm">${esc(f.dataset)}'s own answer, “${esc(f.raw)}”, crosswalked to the Atlas's high-god question.${f.via ? ` This DRH entry is based on ${esc(f.via)}'s coding, so it is not an independent source${fs.some(o => o.dataset === f.via) ? ` (${esc(f.via)}'s own answer is the other line here)` : ""}.` : ""} A hint from another dataset, not an Ethnographic Atlas code.</div>` +
+    `<div class="vm">${esc(f.dataset)}'s own answer, “${esc(f.raw)}”, crosswalked to the Atlas's high-god question.${f.via ? ` This DRH entry is based on ${esc(f.via)}'s coding (via ${esc(f.via)}), so it is not an independent source${fs.some(o => o.dataset === f.via) ? ` (${esc(f.via)}'s own answer is the other line here)` : ""}.` : ""} A hint from another dataset, not an Ethnographic Atlas code.</div>` +
     `<div class="vs">${esc(f.licence)}</div></div>`).join("");
 }
 function renderCard() {

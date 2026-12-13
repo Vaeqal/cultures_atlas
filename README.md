@@ -1,4 +1,4 @@
-# Culture Atlas (v1.0)
+# Culture Atlas (v1.0.1)
 
 A self-contained interactive globe of documented supernatural-belief codings across human societies: 1,291 societies from the **Ethnographic Atlas** and 137 Austronesian cultures from **Pulotu**, drawn across seven layers with recorded sources, coding eras, language families, and clearly separated speculative tree-inferred guesses.
 
